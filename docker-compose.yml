@@ -1,0 +1,15 @@
+services:
+  gost:
+    image: pahud/gost-docker
+    container_name: gost
+
+    restart: unless-stopped
+
+    ports:
+      - "${LISTEN_PORT}:${LISTEN_PORT}"
+
+    command:
+      - gost
+      - -D
+      - -L=:${LISTEN_PORT}
+      - -F=http://${PROXY_USER}:${PROXY_PASS}@${UPSTREAM_HOST}:${UPSTREAM_PORT}
